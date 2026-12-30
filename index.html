@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>E-Expedition UNTAD</title>
+    <link rel="icon" type="image/png" href="logo-untad.png" />
+    <link rel="apple-touch-icon" href="logo-untad.png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0b2447" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --n: #0b2447;
+        --e: #c59b32;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.5 "Source Sans 3",
+          sans-serif;
+        background: #f3f5f9;
+        color: #16202e;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--n);
+        color: #fff;
+        border-bottom: 4px solid var(--e);
+        padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      h1,
+      h2 {
+        font-family: "Source Serif 4", serif;
+        margin: 0 0 12px;
+      }
+      h1 {
+        font-size: 19px;
+        margin: 0;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      main {
+        max-width: 520px;
+        margin: auto;
+        padding: 16px 16px calc(100px + env(safe-area-inset-bottom));
+        overflow-wrap: anywhere;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+        width: 100%;
+        min-height: 50px;
+        padding: 12px;
+        border: 1px solid #bcc6d4;
+        border-radius: 12px;
+        margin: 0 0 12px;
+        background: #fff;
+        color: inherit;
+      }
+      button {
+        background: var(--n);
+        color: #fff;
+        border: 0;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button:active {
+        transform: scale(0.98);
+        opacity: 0.8;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      header button {
+        width: auto;
+        min-height: 40px;
+        margin: 0;
+        padding: 6px 14px;
+        background: #ffffff22;
+      }
+      nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        background: #fff;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        box-shadow: 0 -2px 12px #0002;
+      }
+      nav button {
+        flex: 1;
+        max-width: 170px;
+        margin: 0;
+        background: #eef1f7;
+        color: var(--n);
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      nav button span {
+        display: block;
+        font-size: 22px;
+      }
+      .st {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .st div {
+        background: #fff;
+        border-radius: 12px;
+        padding: 12px;
+        border-top: 3px solid var(--e);
+      }
+      .st b {
+        display: block;
+        font-size: 26px;
+      }
+      .it {
+        background: #fff;
+        border-left: 4px solid var(--e);
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+      small {
+        color: #566;
+      }
+      canvas.ttd {
+        width: 100%;
+        height: 200px;
+        border: 2px dashed var(--n);
+        border-radius: 12px;
+        background: #fff;
+        touch-action: none;
+      }
+      video,
+      img,
+      #sf {
+        max-width: 100%;
+        border-radius: 12px;
+      }
+      video {
+        width: 100%;
+      }
+      dl {
+        background: #fff;
+        border-radius: 12px;
+        padding: 14px;
+        margin: 0 0 12px;
+      }
+      dt {
+        color: #566;
+        font-size: 13px;
+      }
+      dd {
+        margin: 0 0 8px;
+        font-weight: 600;
+      }
+      #kode {
+        display: flex;
+        justify-content: center;
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      #load {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        background: #0b244766;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 600;
+        font-size: 18px;
+      }
+      .lg {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+      }
+      body:has(.lg) {
+        background: linear-gradient(145deg, #06152e, #0b2447 45%, #1d4e89) fixed;
+        min-height: 100vh;
+      }
+      body:has(.lg) header {
+        display: none;
+      }
+      .lg::before,
+      .lg::after {
+        content: "";
+        position: fixed;
+        border-radius: 50%;
+        width: 240px;
+        height: 240px;
+        z-index: -1;
+      }
+      .lg::before {
+        background: #c59b32;
+        top: 8%;
+        left: calc(50% - 250px);
+      }
+      .lg::after {
+        background: #3b82c4;
+        bottom: 8%;
+        right: calc(50% - 250px);
+      }
+      .gl {
+        width: 100%;
+        color: #fff;
+        text-align: center;
+        padding: 32px 22px;
+        border-radius: 24px;
+        background: #ffffff1f;
+        border: 1px solid #ffffff4d;
+        box-shadow: 0 12px 40px #0006;
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+      }
+      .gl h2 {
+        margin: 0;
+        font-size: 26px;
+      }
+      .gl p {
+        margin: 2px 0 22px;
+        opacity: 0.85;
+      }
+      .fl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 14px;
+        margin-bottom: 14px;
+        border-radius: 14px;
+        background: #ffffff24;
+        border: 1px solid #ffffff40;
+      }
+      .fl:focus-within {
+        border-color: #f0c75e;
+      }
+      .fl svg {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: #f0c75e;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .fl input {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        outline: 0;
+        padding: 12px 0;
+      }
+      .fl input::placeholder {
+        color: #ffffffb3;
+      }
+      .fl input:-webkit-autofill {
+        -webkit-text-fill-color: #fff;
+        transition: background-color 99999s;
+      }
+      .gl button {
+        margin: 6px 0 0;
+        background: #f0c75e;
+        color: #0b2447;
+      }
+      @media screen {
+        body {
+          background: linear-gradient(145deg, #06152e, #0b2447 45%, #1d4e89)
+            fixed;
+          min-height: 100vh;
+          color: #fff;
+        }
+        body::before,
+        body::after {
+          content: "";
+          position: fixed;
+          width: 260px;
+          height: 260px;
+          border-radius: 50%;
+          z-index: -1;
+          pointer-events: none;
+        }
+        body::before {
+          background: #c59b3299;
+          top: 12%;
+          left: -90px;
+        }
+        body::after {
+          background: #3b82c4aa;
+          bottom: 12%;
+          right: -90px;
+        }
+        header,
+        nav,
+        .st div,
+        .it,
+        dl,
+        main input,
+        main select,
+        main textarea {
+          background: #ffffff1f;
+          border: 1px solid #ffffff40;
+          color: #fff;
+          -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
+        }
+        header {
+          background: #06152ecc;
+          border-width: 0 0 3px;
+          border-color: var(--e);
+        }
+        nav {
+          background: #06152ecc;
+          box-shadow: none;
+          border-width: 1px 0 0;
+        }
+        nav button {
+          background: #ffffff1f;
+          color: #fff;
+        }
+        .st div {
+          border-top: 3px solid var(--e);
+        }
+        .it {
+          border-left: 4px solid var(--e);
+        }
+        main input::placeholder,
+        main textarea::placeholder {
+          color: #ffffffb3;
+        }
+        select option {
+          background: #0b2447;
+          color: #fff;
+        }
+        input[type="date"] {
+          color-scheme: dark;
+        }
+        small,
+        dt {
+          color: #d5deee;
+        }
+        main button {
+          background: #f0c75e;
+          color: #0b2447;
+        }
+        canvas.ttd {
+          border-color: #f0c75e;
+          color: #000;
+        }
+        #kode {
+          background: #fff;
+        }
+      }
+      .gl .eye {
+        flex: none;
+        width: 44px;
+        min-height: 44px;
+        margin: 0;
+        padding: 10px;
+        background: transparent;
+      }
+      .eye svg {
+        display: block;
+      }
+      .eye[aria-pressed="true"] .cr {
+        display: none;
+      }
+      @media print {
+        header,
+        nav,
+        .np {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        main {
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>E-Expedition UNTAD</h1>
+      <button id="out" hidden>Keluar</button>
+    </header>
+    <main id="m"></main>
+    <div id="load" hidden>Memproses…</div>
+    <nav id="nav" hidden></nav>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+    <script>
+      // ISI dengan URL Web App dari Apps Script (berakhiran /exec)
+      const API =
+        "https://script.google.com/macros/s/AKfycbzqhePsIgYBRYNFQ5X0kSjOKgDjnpSSCXZYHAgJmBrbK8q7YAaWG7QyT5SkTBHbVa98UA/exec";
+      const sesi = () => sessionStorage.getItem("sesi");
+      async function api(fn, d) {
+        $("load").hidden = false;
+        try {
+          const r = await (
+            await fetch(API, {
+              method: "POST",
+              body: JSON.stringify({ fn, d, sesi: sesi() }),
+            })
+          ).json();
+          if (r.error == "SESI") {
+            sessionStorage.removeItem("sesi");
+            login();
+            throw new Error("Silakan masuk kembali");
+          }
+          if (r.error) throw new Error(r.error);
+          return r.data;
+        } finally {
+          $("load").hidden = true;
+        }
+      }
+      let me,
+        units = [],
+        data = [],
+        scanner,
+        stream;
+      const $ = (id) => document.getElementById(id),
+        m = $("m");
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) => "&#" + c.charCodeAt(0) + ";",
+        );
+      const unit = (id) => units.find((u) => u.id == id)?.nama || "";
+      const waktu = (t) =>
+        t
+          ? new Date(t).toLocaleString("id-ID", { timeZone: "Asia/Makassar" }) +
+            " WITA"
+          : "-";
+      const gagal = (e) => alert("Gagal: " + (e.message || e));
+      const bersih = () => {
+        scanner?.stop().catch(() => {});
+        scanner = null;
+        stream?.getTracks().forEach((t) => t.stop());
+        stream = null;
+      };
+
+      async function mulai() {
+        if (!sesi()) return login();
+        const r = await api("awal");
+        me = r.me;
+        units = r.units;
+        $("out").hidden = $("nav").hidden = false;
+        const tb = (f, i, t) =>
+          `<button onclick="${f}()"><span>${i}</span>${t}</button>`;
+        $("nav").innerHTML =
+          tb("beranda", "🏠", "Beranda") +
+          (me.peran != "penerima" ? tb("formKirim", "✉️", "Kirim") : "") +
+          tb("pindai", "📷", "Scan QR");
+
+        const t = new URLSearchParams(location.hash.slice(1)).get("t");
+        t ? detail(t) : beranda();
+      }
+      function login() {
+        bersih();
+        $("out").hidden = $("nav").hidden = true;
+        m.innerHTML = `<div class="lg"><form class="gl" id="fl"><h2>E-Expedition</h2><p>Universitas Tadulako</p>
+  <label class="fl"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="em" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required></label>
+  <label class="fl"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="pw" type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="cr" d="M4 4l16 16"/></svg></button></label>
+  <button>Masuk</button></form></div>`;
+        $("eye").onclick = () => {
+          const t = $("pw").type == "password";
+          $("pw").type = t ? "text" : "password";
+          $("eye").setAttribute("aria-pressed", t);
+          $("eye").setAttribute(
+            "aria-label",
+            t ? "Sembunyikan kata sandi" : "Tampilkan kata sandi",
+          );
+        };
+        $("fl").onsubmit = async (e) => {
+          e.preventDefault();
+          try {
+            sessionStorage.setItem(
+              "sesi",
+              await api("masuk", {
+                email: $("em").value,
+                sandi: $("pw").value,
+              }),
+            );
+            await mulai();
+          } catch (x) {
+            gagal(x);
+          }
+        };
+      }
+      $("out").onclick = async () => {
+        sessionStorage.removeItem("sesi");
+        location.href = location.pathname;
+      };
+
+      async function beranda() {
+        bersih();
+        history.replaceState(null, "", location.pathname);
+        try {
+          data = await api("daftar");
+        } catch (e) {
+          return gagal(e);
+        }
+        const n = (f) => data.filter(f).length;
+        m.innerHTML = `<h2>${esc(me.nama)}</h2><div class="st"><div><b>${data.length}</b>Total</div><div><b>${n((k) => k.status == "SUDAH DITERIMA")}</b>Diterima</div><div><b>${n((k) => ["TERKIRIM", "DALAM PROSES PENGANTARAN", "MENUNGGU PENERIMAAN"].includes(k.status))}</b>Menunggu</div><div><b>${n((k) => ["GAGAL DIKIRIM", "DITOLAK"].includes(k.status))}</b>Gagal/ditolak</div></div><input id="cari" placeholder="Cari nomor, perihal, tujuan, penerima"><div id="ls"></div>`;
+        const list = () => {
+          const q = $("cari").value.toLowerCase();
+          $("ls").innerHTML =
+            data
+              .filter((k) =>
+                [
+                  k.no_ekspedisi,
+                  k.nomor_surat,
+                  k.perihal,
+                  unit(k.tujuan_id),
+                  k.penerima_nama,
+                ]
+                  .join(" ")
+                  .toLowerCase()
+                  .includes(q),
+              )
+              .map(
+                (k) =>
+                  `<div class="it" onclick="detail('${k.token}')"><b>${esc(k.perihal)}</b><br><small>${esc(k.no_ekspedisi)}, ke ${esc(unit(k.tujuan_id))}<br>${k.status}</small></div>`,
+              )
+              .join("") || "<p>Belum ada kiriman.</p>";
+        };
+        $("cari").oninput = list;
+        list();
+      }
+      function formKirim() {
+        bersih();
+        const o = units
+          .map((u) => `<option value="${u.id}">${esc(u.nama)}</option>`)
+          .join("");
+        m.innerHTML = `<h2>Pengiriman baru</h2><form id="f"><input name="nomor_surat" placeholder="Nomor surat/dokumen" required><label>Tanggal pengiriman<input type="date" name="tanggal_kirim" required></label><input name="perihal" placeholder="Perihal / nama berkas" required><label>Unit asal<select name="asal_id">${o}</select></label><label>Unit tujuan<select name="tujuan_id">${o}</select></label><input name="petugas_nama" value="${esc(me.nama)}" placeholder="Petugas pengantar" required><textarea name="keterangan" placeholder="Keterangan (opsional)"></textarea><button>Simpan pengiriman</button></form>`;
+        $("f").onsubmit = async (e) => {
+          e.preventDefault();
+          const b = e.submitter;
+          b.disabled = true;
+          try {
+            const r = await api(
+              "kirim",
+              Object.fromEntries(new FormData(e.target)),
+            );
+            detail(r.token);
+          } catch (x) {
+            gagal(x);
+            b.disabled = false;
+          }
+        };
+      }
+      async function pindai() {
+        bersih();
+        m.innerHTML = '<h2>Scan QR Code</h2><div id="qr"></div>';
+        scanner = new Html5Qrcode("qr");
+        try {
+          await scanner.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: 230 },
+            (txt) => {
+              const t = txt.split("#t=")[1];
+              if (t) {
+                bersih();
+                detail(t);
+              }
+            },
+          );
+        } catch (e) {
+          gagal("Kamera tidak dapat dibuka. Izinkan akses kamera.");
+        }
+      }
+      async function detail(token) {
+        bersih();
+        history.replaceState(null, "", "#t=" + token);
+        let k;
+        try {
+          k = await api("detail", { token });
+        } catch (e) {
+          return gagal(e);
+        }
+        if (!k) {
+          m.innerHTML =
+            "<p>Kiriman tidak ditemukan atau bukan untuk unit Anda.</p>";
+          return;
+        }
+        const selesai = k.status == "SUDAH DITERIMA",
+          tutup = selesai || ["DITOLAK", "GAGAL DIKIRIM"].includes(k.status);
+        const rows = [
+          ["Nomor ekspedisi", k.no_ekspedisi],
+          ["Nomor surat", k.nomor_surat],
+          ["Perihal", k.perihal],
+          ["Tanggal kirim", k.tanggal_kirim],
+          ["Unit asal", unit(k.asal_id)],
+          ["Unit tujuan", unit(k.tujuan_id)],
+          ["Pengantar", k.petugas_nama],
+          ["Keterangan", k.keterangan || "-"],
+          ["Status", k.status],
+        ];
+        if (selesai)
+          rows.push(
+            ["Penerima", k.penerima_nama],
+            ["Diterima", waktu(k.diterima_pada)],
+          );
+        if (k.alasan) rows.push(["Alasan", k.alasan]);
+        m.innerHTML = `${selesai ? '<img src="logo-untad.png" alt="Logo UNTAD" width="80" onerror="this.remove()"><h2>Bukti Serah Terima Surat/Berkas</h2>' : "<h2>Detail kiriman</h2>"}<dl>${rows.map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl><div id="bukti"></div><div id="kode"></div><div id="aksi" class="np"></div>`;
+        new QRCode($("kode"), {
+          text: location.origin + location.pathname + "#t=" + token,
+          width: 180,
+          height: 180,
+        });
+        const a = $("aksi");
+        if (selesai) {
+          $("bukti").innerHTML =
+            `<p>Tanda tangan<br><img src="${k.ttd_data}" width="260"></p><p>Foto penerima<br><img src="${k.foto_data}" width="260"></p><p><b>SAH TERCATAT DALAM SISTEM</b></p>`;
+          a.innerHTML = '<button onclick="print()">Cetak / simpan PDF</button>';
+        } else if (
+          !tutup &&
+          me.peran == "penerima" &&
+          me.unit_id == k.tujuan_id
+        )
+          terimaForm(a, k);
+        else if (!tutup && me.peran != "penerima") {
+          a.innerHTML =
+            '<button id="bagi">Bagikan / unduh QR</button><select id="st"><option>DALAM PROSES PENGANTARAN</option><option>MENUNGGU PENERIMAAN</option><option>GAGAL DIKIRIM</option></select><button id="ubah">Ubah status</button>';
+          $("bagi").onclick = () =>
+            $("kode")
+              .querySelector("canvas")
+              .toBlob(async (b) => {
+                const f = new File([b], "qr-ekspedisi.png", {
+                  type: "image/png",
+                });
+                if (navigator.canShare?.({ files: [f] }))
+                  navigator.share({ files: [f] }).catch(() => {});
+                else {
+                  const l = document.createElement("a");
+                  l.href = URL.createObjectURL(b);
+                  l.download = f.name;
+                  l.click();
+                }
+              });
+          $("ubah").onclick = async () => {
+            const status = $("st").value,
+              alasan =
+                status == "GAGAL DIKIRIM" ? prompt("Penyebab gagal:") : null;
+            if (status == "GAGAL DIKIRIM" && !alasan) return;
+            try {
+              await api("status", { token, status, alasan });
+              detail(token);
+            } catch (e) {
+              gagal(e);
+            }
+          };
+        }
+      }
+      function terimaForm(a, k) {
+        a.innerHTML =
+          '<h2>Konfirmasi penerimaan</h2><input id="nm" placeholder="Nama lengkap penerima"><p>Tanda tangan</p><canvas id="ttd" class="ttd"></canvas><button id="hapus">Hapus tanda tangan</button><video id="v" autoplay playsinline muted></video><canvas id="sf" hidden style="max-width:100%"></canvas><button id="cam">Buka kamera selfie</button><button id="ok">Konfirmasi serah terima</button><button id="no">Tolak kiriman</button>';
+        const c = $("ttd"),
+          x = c.getContext("2d");
+        c.width = c.clientWidth;
+        c.height = 180;
+        x.lineWidth = 2.5;
+        x.lineCap = "round";
+        let turun = false,
+          ada = false,
+          foto = false;
+        const p = (e) => {
+          const r = c.getBoundingClientRect();
+          return [e.clientX - r.left, e.clientY - r.top];
+        };
+        c.onpointerdown = (e) => {
+          turun = true;
+          c.setPointerCapture(e.pointerId);
+          x.beginPath();
+          x.moveTo(...p(e));
+        };
+        c.onpointermove = (e) => {
+          if (turun) {
+            x.lineTo(...p(e));
+            x.stroke();
+            ada = true;
+          }
+        };
+        c.onpointerup = c.onpointercancel = () => (turun = false);
+        $("hapus").onclick = () => {
+          x.clearRect(0, 0, c.width, c.height);
+          ada = false;
+        };
+        $("cam").onclick = async () => {
+          const v = $("v"),
+            s = $("sf");
+          if (!stream) {
+            try {
+              stream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: "user" },
+              });
+              v.srcObject = stream;
+              v.hidden = false;
+              s.hidden = true;
+              foto = false;
+              $("cam").textContent = "Ambil foto";
+            } catch (e) {
+              gagal("Izinkan akses kamera");
+            }
+            return;
+          }
+          if (!v.videoWidth) return;
+          s.width = 640;
+          s.height = (640 * v.videoHeight) / v.videoWidth;
+          s.getContext("2d").drawImage(v, 0, 0, s.width, s.height);
+          bersih();
+          v.hidden = true;
+          s.hidden = false;
+          foto = true;
+          $("cam").textContent = "Ulangi foto";
+        };
+        $("ok").onclick = async () => {
+          const nama = $("nm").value.trim();
+          if (!nama || !ada || !foto)
+            return alert("Lengkapi nama, tanda tangan, dan foto.");
+          $("ok").disabled = true;
+          try {
+            await api("terima", {
+              token: k.token,
+              nama,
+              ttd: c.toDataURL("image/png"),
+              foto: $("sf").toDataURL("image/jpeg", 0.75),
+            });
+            alert("Serah terima tercatat.");
+            detail(k.token);
+          } catch (e) {
+            gagal(e);
+            $("ok").disabled = false;
+          }
+        };
+        $("no").onclick = async () => {
+          const al = prompt("Alasan penolakan (wajib):");
+          if (!al) return;
+          try {
+            await api("tolak", { token: k.token, alasan: al });
+            detail(k.token);
+          } catch (e) {
+            gagal(e);
+          }
+        };
+      }
+      mulai().catch(gagal);
+    </script>
+  </body>
+</html>
